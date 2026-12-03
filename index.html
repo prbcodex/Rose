@@ -2,97 +2,36 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101b18">
-  <meta name="description" content="A little digital garden, made to bloom for someone special.">
-  <title>A Little Garden for You 🌹</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="A little moving lily bouquet, made for someone special.">
+  <title>A little something for you</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="grain" aria-hidden="true"></div>
-  <div class="ambient ambient--one" aria-hidden="true"></div>
-  <div class="ambient ambient--two" aria-hidden="true"></div>
-
-  <header class="topbar">
-    <a class="brand" href="#top" aria-label="Rose Garden home">
-      <span class="brand__icon" aria-hidden="true">✿</span>
-      <span>ROSE <i>GARDEN</i></span>
-    </a>
-    <span class="topbar__note">A LITTLE BEAUTY, JUST BECAUSE</span>
-    <span class="topbar__flower" aria-hidden="true">✳</span>
-  </header>
-
-  <main id="top">
-    <section class="intro" aria-labelledby="main-title">
-      <p class="eyebrow"><span class="eyebrow__line"></span> A NOTE FROM THE HEART <span class="eyebrow__line"></span></p>
-      <h1 id="main-title">A little garden<br><em>for <span id="recipient-title">someone special</span>.</em></h1>
-      <p class="intro__copy" id="intro-copy">Some things are too lovely for words.<br class="desktop-break"> So I made you a little place where they can bloom.</p>
-
-      <form class="name-form" id="name-form">
-        <label class="sr-only" for="name-input">Write the name for your garden</label>
-        <div class="name-form__field">
-          <span class="name-form__sparkle" aria-hidden="true">✧</span>
-          <input id="name-input" name="name" type="text" maxlength="32" autocomplete="off" placeholder="Write a name here…" aria-describedby="name-help">
-          <button class="bloom-button" type="submit"><span>Let it bloom</span><span aria-hidden="true">↗</span></button>
-        </div>
-        <p class="name-form__hint" id="name-help">Make it personal. You can change the name anytime.</p>
-      </form>
+  <main class="scene">
+    <header class="dedication" aria-label="Personal dedication">
+      <p class="dedication__eyebrow">A LITTLE SOMETHING FOR</p>
+      <label class="name-wrap" for="recipient-name">
+        <span class="name-wrap__sparkle" aria-hidden="true">✧</span>
+        <input id="recipient-name" type="text" maxlength="32" autocomplete="off" spellcheck="false"
+          placeholder="someone special" aria-label="Write the recipient's name">
+        <span class="name-wrap__sparkle" aria-hidden="true">✧</span>
+      </label>
+    </header>
+    <section class="artwork" aria-label="Three gently moving pink lilies">
+      <video id="lilies" class="lilies" autoplay muted loop playsinline webkit-playsinline preload="auto"
+        disablepictureinpicture aria-label="A bouquet of three pink lilies gently moving"></video>
     </section>
-
-    <section class="garden" id="garden" aria-label="An animated garden with roses and lilies">
-      <div class="garden__moon" aria-hidden="true"></div>
-      <div class="garden__orbit garden__orbit--one" aria-hidden="true"></div>
-      <div class="garden__orbit garden__orbit--two" aria-hidden="true"></div>
-      <div class="garden__ground" aria-hidden="true"></div>
-
-      <div class="fireflies" id="fireflies" aria-hidden="true"></div>
-      <div class="floating-petals" id="floating-petals" aria-hidden="true"></div>
-
-      <div class="stem stem--left" aria-hidden="true">
-        <span class="stem__leaf stem__leaf--a"></span><span class="stem__leaf stem__leaf--b"></span>
-        <span class="stem__leaf stem__leaf--c"></span>
-      </div>
-      <div class="stem stem--center" aria-hidden="true">
-        <span class="stem__leaf stem__leaf--a"></span><span class="stem__leaf stem__leaf--b"></span>
-        <span class="stem__leaf stem__leaf--c"></span><span class="stem__leaf stem__leaf--d"></span>
-      </div>
-      <div class="stem stem--right" aria-hidden="true">
-        <span class="stem__leaf stem__leaf--a"></span><span class="stem__leaf stem__leaf--b"></span>
-        <span class="stem__leaf stem__leaf--c"></span>
-      </div>
-
-      <div class="flower flower--lily flower--left" data-kind="lily" aria-hidden="true">
-        <div class="flower__head"><div class="flower__petals"></div><div class="lily__stamens"></div><div class="lily__heart"></div></div>
-      </div>
-      <div class="flower flower--rose flower--main" data-kind="rose" aria-hidden="true">
-        <div class="flower__head"><div class="flower__petals"></div><div class="rose__core"></div><div class="rose__highlight"></div></div>
-      </div>
-      <div class="flower flower--lily flower--right" data-kind="lily" aria-hidden="true">
-        <div class="flower__head"><div class="flower__petals"></div><div class="lily__stamens"></div><div class="lily__heart"></div></div>
-      </div>
-
-      <div class="tiny-bloom tiny-bloom--one" aria-hidden="true">✿</div>
-      <div class="tiny-bloom tiny-bloom--two" aria-hidden="true">✧</div>
-      <div class="tiny-bloom tiny-bloom--three" aria-hidden="true">✿</div>
-      <p class="garden__caption"><span class="caption-dot"></span> GROWN WITH A LITTLE LOVE <span class="caption-dot"></span></p>
-    </section>
-
-    <section class="closing" aria-live="polite">
-      <p class="closing__quote" id="closing-quote">“May your days be soft, your heart be light,<br> and your world always have room to bloom.”</p>
-      <div class="closing__rule"><span>❧</span></div>
-      <div class="closing__actions">
-        <button class="text-button" id="share-button" type="button"><span aria-hidden="true">↗</span> Copy your garden link</button>
-        <span class="action-separator" aria-hidden="true">·</span>
-        <button class="text-button" id="again-button" type="button">Watch it bloom again <span aria-hidden="true">↻</span></button>
-      </div>
-      <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
-    </section>
+    <footer class="credits">
+      <span>Creator: <strong>@art.diaryy._</strong></span>
+      <span class="credits__dot" aria-hidden="true">·</span>
+      <span>Promotion: <strong>@qsmmpanel</strong></span>
+    </footer>
   </main>
-
-  <footer class="footer"><span>MADE OF PETALS & DAYDREAMS</span><span class="footer__heart" aria-hidden="true">♥</span><span>WITH CARE, ALWAYS</span></footer>
   <script src="script.js"></script>
 </body>
 </html>

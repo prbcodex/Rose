@@ -1,31 +1,14 @@
-# 🌹 Rose Garden
+# Rose
 
-A little romantic digital garden with a CSS-built rose, two lilies, drifting petals, glowing fireflies, and an editable recipient name.
+A black-screen page with the moving three-lily artwork from the screen recording supplied for this project.
 
-## Personalize it
+## Personalize
+Tap the name above the flowers and type a recipient's name. It is saved in the URL as `?name=...`, so the personalized link can be shared.
 
-1. Open the page.
-2. Enter a name in the box at the top.
-3. Press **Let it bloom**.
-4. Press **Copy your garden link** to share a personalized URL.
+## Motion
+The flower artwork is a muted, looping MP4 made from the supplied recording. The source's subtle movement, fine white petal fibres, and shifting sketch strokes are kept. The surrounding browser controls are removed. The compact animation is stored as four small base64 text parts and assembled locally by the page.
 
-The name is kept in the page URL as `?name=...`. No account, database, or server is needed.
+## Publish
+Open **Settings → Pages** in this repository, choose **GitHub Actions** as the deployment source, and let the included workflow publish the `main` branch. The Pages URL is `https://prbcodex.github.io/Rose/`.
 
-## Run locally
-
-Open `index.html` in a modern browser. There are no build tools or JavaScript packages to install. Google Fonts are loaded from Google Fonts; if offline, the page falls back to system serif and sans-serif fonts.
-
-## Publish with GitHub Pages
-
-1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment**, choose **GitHub Actions** as the source.
-3. Pushes to `main` will run the included Pages workflow.
-4. The site will be available at `https://prbcodex.github.io/Rose/` after the workflow succeeds.
-
-## Customize the design
-
-- `style.css` controls colors, flower styling, layout, and animation.
-- `script.js` creates the petals, fireflies, and name personalization.
-- `index.html` contains the page copy and layout.
-
-The flower artwork is drawn with CSS shapes. No third-party image assets are required.
+Creator and promotion credits remain beneath the animation.
