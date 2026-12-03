@@ -37,13 +37,18 @@ body { min-height: 100svh; overflow: hidden; -webkit-font-smoothing: antialiased
 }
 #recipient-name::placeholder { color: rgba(238,180,199,.82); opacity: 1; }
 #recipient-name:focus { border-bottom-color: rgba(238,180,199,.7); }
-.open-original {
-  position: absolute; right: max(12px, env(safe-area-inset-right));
-  top: max(12px, env(safe-area-inset-top)); z-index: 3;
-  padding: 5px 8px; color: rgba(238,230,235,.55);
-  background: rgba(0,0,0,.18); border-radius: 8px;
-  text-decoration: none; font-size: 9px;
+.credits {
+  position: absolute; z-index: 3; left: 0; right: 0;
+  bottom: 0; min-height: max(62px, calc(48px + env(safe-area-inset-bottom)));
+  padding: 8px 12px max(8px, env(safe-area-inset-bottom));
+  display: flex; align-items: center; justify-content: center;
+  background: #000;
+  color: rgba(236,230,234,.77);
+  font-size: clamp(10px, 3vw, 14px);
+  text-align: center;
 }
+.credits strong { color: #f0c1d1; font-weight: 600; }
 @media (min-width: 700px) {
   .scene { max-width: 760px; margin: 0 auto; }
+  .credits { min-height: 72px; }
 }
