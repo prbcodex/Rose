@@ -80,7 +80,7 @@
     const clean = (value) => String(value || "")
       .replace(/[<>\u0000-\u001f]/g, "")
       .replace(/\s+/g, " ").trim().slice(0, 32);
-    const initial = clean(params.get("name"));
+    const initial = "Arpita";
     if (initial) field.value = initial;
     document.title = initial ? `A little something for ${initial}` : "A rose for you";
     field.addEventListener("input", () => {
