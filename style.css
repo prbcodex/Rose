@@ -5,8 +5,157 @@
   font-family: "DM Sans", Arial, sans-serif;
 }
 * { box-sizing: border-box; }
-html, body { width: 100%; height: 100%; min-width: 320px; margin: 0; background: #000; }
+[hidden] { display: none !important; }
+html, body { width: 100%; height: 100%; min-width: 320px; min-height: 100%; margin: 0; background: #080507; }
 body { min-height: 100svh; overflow: hidden; -webkit-font-smoothing: antialiased; }
+
+/* Six-digit welcome screen */
+.passcode-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: max(24px, env(safe-area-inset-top)) 22px max(24px, env(safe-area-inset-bottom));
+  overflow: auto;
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(112, 34, 61, .28), transparent 55%),
+    radial-gradient(ellipse at 12% 100%, rgba(75, 22, 42, .22), transparent 42%),
+    #080507;
+}
+.passcode-card {
+  width: min(100%, 410px);
+  padding: 42px 28px 30px;
+  text-align: center;
+  border: 1px solid rgba(238, 180, 199, .18);
+  border-radius: 26px;
+  background: linear-gradient(145deg, rgba(32, 17, 24, .94), rgba(13, 8, 11, .96));
+  box-shadow: 0 24px 90px rgba(0, 0, 0, .48), inset 0 1px rgba(255, 255, 255, .035);
+}
+.passcode-mark {
+  margin: 0 0 12px;
+  color: #e8a3ba;
+  font-size: 28px;
+  line-height: 1;
+}
+.passcode-eyebrow {
+  margin: 0;
+  color: rgba(238, 180, 199, .72);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .32em;
+}
+.passcode-card h1 {
+  margin: 7px 0 5px;
+  color: #f2c7d5;
+  font-family: "Allura", "Brush Script MT", cursive;
+  font-size: clamp(48px, 13vw, 64px);
+  font-weight: 400;
+  line-height: 1.05;
+}
+.passcode-copy {
+  max-width: 270px;
+  margin: 0 auto 27px;
+  color: rgba(246, 231, 237, .68);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.code-entry {
+  position: relative;
+  width: min(100%, 312px);
+  height: 58px;
+  margin: 0 auto 22px;
+  cursor: text;
+}
+.code-slots {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+}
+.code-slot {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  border: 1px solid rgba(238, 180, 199, .24);
+  border-radius: 10px;
+  color: #f5c8d7;
+  background: rgba(255, 255, 255, .025);
+  font-size: 24px;
+  line-height: 1;
+  transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+.code-slot.is-filled {
+  border-color: rgba(238, 180, 199, .7);
+  background: rgba(190, 94, 126, .12);
+}
+.code-entry:focus-within .code-slot {
+  border-color: rgba(238, 180, 199, .52);
+}
+.passcode-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  cursor: text;
+  font-size: 16px;
+}
+.unlock-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: min(100%, 312px);
+  min-height: 48px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  border: 1px solid rgba(255, 221, 232, .22);
+  border-radius: 999px;
+  color: #2b101b;
+  background: linear-gradient(135deg, #f1bfd0, #d98da9);
+  font: 600 12px "DM Sans", Arial, sans-serif;
+  letter-spacing: .035em;
+  cursor: pointer;
+  transition: transform .18s ease, opacity .18s ease, box-shadow .18s ease;
+}
+.unlock-button:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(217, 141, 169, .2);
+}
+.unlock-button:focus-visible {
+  outline: 2px solid #f7d9e3;
+  outline-offset: 4px;
+}
+.unlock-button:disabled {
+  opacity: .42;
+  cursor: not-allowed;
+}
+.passcode-feedback {
+  min-height: 18px;
+  margin: 12px 0 0;
+  color: #f0a2b5;
+  font-size: 11px;
+}
+.passcode-footnote {
+  margin: 13px 0 0;
+  color: rgba(236, 213, 222, .38);
+  font-size: 9px;
+  letter-spacing: .08em;
+}
+.passcode-card.is-shaking { animation: passcode-shake .32s ease; }
+@keyframes passcode-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-3px); }
+}
+
+/* Main flower experience, shown only after the passcode is accepted */
 .scene { position: relative; width: 100%; height: 100svh; min-height: 560px; overflow: hidden; background: #000; }
 .reference {
   position: absolute; inset: 0; width: 100%; height: 100%; display: block;
@@ -51,4 +200,9 @@ body { min-height: 100svh; overflow: hidden; -webkit-font-smoothing: antialiased
 @media (min-width: 700px) {
   .scene { max-width: 760px; margin: 0 auto; }
   .credits { height: 112px; }
+}
+@media (max-width: 360px) {
+  .passcode-card { padding: 34px 18px 25px; }
+  .code-slots { gap: 6px; }
+  .code-slot { border-radius: 8px; }
 }
